@@ -489,7 +489,7 @@ elif page == "Resume Screening":
 
     # JOB DETAILS
 
-    st.markdown("### 💼 1. Job Information")
+    st.markdown("### 1. Job Information")
 
     job_title = st.text_input(
         "Job Title",
@@ -509,7 +509,7 @@ elif page == "Resume Screening":
 
     # RESUME UPLOAD
 
-    st.markdown("### 📁 2. Upload Candidate Resumes")
+    st.markdown("### 2. Upload Candidate Resumes")
 
     uploaded_files = st.file_uploader(
         "Choose candidate resumes",
@@ -521,7 +521,7 @@ elif page == "Resume Screening":
     if uploaded_files:
 
         st.success(
-            f"✅ {len(uploaded_files)} resume(s) selected."
+            f"{len(uploaded_files)} resume(s) selected."
         )
 
     st.markdown("---")
@@ -529,7 +529,7 @@ elif page == "Resume Screening":
     # SCREENING BUTTON
 
     if st.button(
-        "🚀 Start AI Resume Screening",
+        "Start AI Resume Screening",
         use_container_width=True
     ):
 
@@ -568,7 +568,7 @@ elif page == "Resume Screening":
             for index, file in enumerate(uploaded_files):
 
                 status_text.write(
-                    f"🔄 Analysing {file.name}..."
+                    f"Analysing {file.name}..."
                 )
 
                 resume_text = extract_text(file)
@@ -686,7 +686,7 @@ elif page == "Resume Screening":
                 st.session_state.job_title = job_title
 
                 st.success(
-                    "🎉 Resume screening completed successfully!"
+                    "Resume screening completed successfully!"
                 )
 
             else:
@@ -696,9 +696,7 @@ elif page == "Resume Screening":
                     "Please check your uploaded files."
                 )
 
-    # =================================================
     # DISPLAY SCREENING RESULTS
-    # =================================================
 
     if st.session_state.results:
 
@@ -706,7 +704,7 @@ elif page == "Resume Screening":
 
         st.markdown("---")
 
-        st.markdown("### 🏆 3. Candidate Ranking")
+        st.markdown("### 3. Candidate Ranking")
 
         st.caption(
             f"Job Role: {st.session_state.job_title}"
@@ -768,7 +766,7 @@ elif page == "Resume Screening":
 
         # Performance Chart
 
-        st.markdown("### 📊 4. Candidate Score Analysis")
+        st.markdown("### 4. Candidate Score Analysis")
 
         chart_data = pd.DataFrame({
 
@@ -791,12 +789,12 @@ elif page == "Resume Screening":
 
         # Detailed Candidate Analysis
 
-        st.markdown("### 🔎 5. Detailed Candidate Analysis")
+        st.markdown("### 5. Detailed Candidate Analysis")
 
         for index, candidate in enumerate(results):
 
             with st.expander(
-                f"👤 {index + 1}. "
+                f"{index + 1}. "
                 f"{candidate['Name']} "
                 f"— {candidate['Score']}%"
             ):
@@ -818,16 +816,16 @@ elif page == "Resume Screening":
                     )
 
                 st.write(
-                    "**📧 Email:**",
+                    "** Email:**",
                     candidate["Email"]
                 )
 
                 st.write(
-                    "**📄 Resume:**",
+                    "** Resume:**",
                     candidate["Resume"]
                 )
 
-                st.markdown("#### 🟢 Matching Skills")
+                st.markdown("####  Matching Skills")
 
                 if candidate["Matching Skills"]:
 
@@ -841,7 +839,7 @@ elif page == "Resume Screening":
                         "No matching skills detected."
                     )
 
-                st.markdown("#### 🟠 Missing Skills")
+                st.markdown("####  Missing Skills")
 
                 if candidate["Missing Skills"]:
 
@@ -855,13 +853,13 @@ elif page == "Resume Screening":
                         "All required listed skills detected!"
                     )
 
-                st.markdown("#### 🔵 All Detected Skills")
+                st.markdown("####  All Detected Skills")
 
                 st.write(
                     candidate["All Skills"]
                 )
 
-                st.markdown("#### 📌 Screening Status")
+                st.markdown("####  Screening Status")
 
                 if candidate["Status"] == "Shortlisted":
 
@@ -879,7 +877,7 @@ elif page == "Resume Screening":
 
         # DOWNLOAD REPORT
 
-        st.markdown("### 📥 6. Download Screening Report")
+        st.markdown("###  6. Download Screening Report")
 
         csv_data = df.to_csv(
             index=False
@@ -899,10 +897,7 @@ elif page == "Resume Screening":
             "before making hiring decisions."
         )
 
-
-# =====================================================
 # ABOUT PROJECT PAGE
-# =====================================================
 
 elif page == "About Project":
 
@@ -916,7 +911,7 @@ elif page == "About Project":
             border-radius:16px;
         ">
             <h1 style="color:white !important;">
-                ℹ️ About Resume AI
+                About Resume AI
             </h1>
             <p style="color:#E7E9FF !important;">
                 Intelligent recruitment powered by
@@ -929,7 +924,7 @@ elif page == "About Project":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    st.markdown("### 🎯 Project Objective")
+    st.markdown("### Project Objective")
 
     st.write("""
     The AI-Based Resume Screening System is designed
@@ -945,27 +940,27 @@ elif page == "About Project":
 
     st.markdown("---")
 
-    st.markdown("### ✨ Key Features")
+    st.markdown("### Key Features")
 
     col1, col2 = st.columns(2)
 
     with col1:
 
         st.info("""
-        📁 **Multiple Resume Upload**
+        **Multiple Resume Upload**
 
         Upload PDF, DOCX and TXT resumes.
         """)
 
         st.success("""
-        🧠 **AI Resume Matching**
+        **AI Resume Matching**
 
         Calculate text similarity using TF-IDF
         and Cosine Similarity.
         """)
 
         st.warning("""
-        🔍 **Skill Gap Analysis**
+        **Skill Gap Analysis**
 
         Identify matching and missing skills.
         """)
@@ -973,21 +968,21 @@ elif page == "About Project":
     with col2:
 
         st.success("""
-        🏆 **Candidate Ranking**
+        **Candidate Ranking**
 
         Rank candidates based on their
         calculated matching scores.
         """)
 
         st.info("""
-        📊 **Analytics Dashboard**
+        **Analytics Dashboard**
 
         View candidate statistics and
         matching score charts.
         """)
 
         st.warning("""
-        📥 **Download Reports**
+        **Download Reports**
 
         Export candidate screening results
         into CSV format.
@@ -1013,7 +1008,7 @@ elif page == "About Project":
 
     st.markdown("---")
 
-    st.markdown("### ⚙️ How It Works")
+    st.markdown("### How It Works")
 
     st.write("""
     1. Recruiter enters the job description.
@@ -1038,7 +1033,7 @@ elif page == "About Project":
             text-align:center;
         ">
             <h3 style="color:white !important;">
-                📄 Resume AI
+                Resume AI
             </h3>
             <p style="color:#E7E9FF !important;">
                 Smart Recruitment | AI-Powered Resume Screening
